@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+
+    <title>Módulo de Multas</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+</head>
+
+<body class="bg-light">
+
+<div class="container mt-5">
+
+    <div class="card shadow">
+
+        <div class="card-header bg-primary text-white">
+
+            <h4>Módulo de Gestión de Multas</h4>
+
+        </div>
+
+        <div class="card-body">
+
+            <a href="/multas/nuevo" class="btn btn-success mb-3">
+                Nueva Multa
+            </a>
+
+            <table class="table table-bordered table-hover">
+
+                <thead class="table-dark">
+
+                <tr>
+                    <th>ID</th>
+                    <th>Lector</th>
+                    <th>Monto</th>
+                    <th>Motivo</th>
+                    <th>Estado</th>
+                    <th>Fecha</th>
+                    <th>Acciones</th>
+                </tr>
+
+                </thead>
+
+                <tbody>
+
+                <tr th:each="multa : ${multas}">
+
+                    <td th:text="${multa.id}"></td>
+                    <td th:text="${multa.lector}"></td>
+                    <td th:text="${multa.monto}"></td>
+                    <td th:text="${multa.motivo}"></td>
+                    <td th:text="${multa.estado}"></td>
+                    <td th:text="${multa.fecha}"></td>
+
+                    <td>
+
+                        <a th:href="@{/multas/editar/{id}(id=${multa.id})}"
+                           class="btn btn-warning btn-sm">
+                            Editar
+                        </a>
+
+                        <a th:href="@{/multas/eliminar/{id}(id=${multa.id})}"
+                           class="btn btn-danger btn-sm">
+                            Eliminar
+                        </a>
+
+                        <a th:href="@{/multas/pagar/{id}(id=${multa.id})}"
+                           class="btn btn-primary btn-sm">
+                            Pagar
+                        </a>
+
+                    </td>
+
+                </tr>
+
+                </tbody>
+
+            </table>
+
+        </div>
+    </div>
+
+</div>
+
+</body>
+</html>
